@@ -7,33 +7,27 @@ bgImage: https://theme-hope-assets.vuejs.press/bg/6-light.svg
 bgImageDark: https://theme-hope-assets.vuejs.press/bg/6-dark.svg
 bgImageStyle:
   background-attachment: fixed
-heroText: Project name
-tagline: You can place the description of the project here.
+heroText: Ai4Energy
+tagline: Heading Towards a New Era of Smart Energy
 
-copyright: false
+copyright: Copyright © 2019-2026 Ai4Energy
 footer: Theme by <a href="https://theme-hope.vuejs.press/" target="_blank">VuePress Theme Hope</a> | MIT Licensed, Copyright © 2019-present Mr.Hope
 ---
 
 # Ai4Energy: Heading Towards a New Era of Smart Energy
 
-We are dedicated to developing applications of artificial intelligence in the energy sector, including various areas such as differential algebraic equations (DAEs), operations research (OR), and machine learning (deep learning, reinforcement learning).
+We are dedicated to developing applications of artificial intelligence in the energy sector across differential algebraic equations (DAEs), electromagnetic transients (EMT), operations research (OR), and physics-informed machine learning.
 
-Our current project focus primarily revolves around modeling, simulation, optimization, and control of energy systems (DAEs and OR). This is aimed at providing fundamental software support for optimizing the design and operation of energy systems. In the realm of machine learning, we mainly explore the application of novel methods. Our projects are built upon the robust [Julia](https://julialang.org/) ecosystem. Regarding optimization and design issues, we primarily develop models and solutions for comprehensive energy system optimization. For optimization during operation, we engage in the development of simulation engines, parameter identification, and model predictive control.
+Our technology stack centers on [ESML v1.9.4 (Energy System Modeling Language)](https://docs.ai4energy.cn/esml/), the [MMPROPS thermophysical property engine](https://docs.ai4energy.cn/mmprops/), and the [ESML Canonical XSD schema](https://docs.ai4energy.cn/schema/), alongside our [Julia](https://julialang.org/) research ecosystem supporting digital twins, EMS/VPP orchestration, and standalone edge station control.
 
 We also offer related graduate courses. Please visit [Smart Energy: From Concept to Practice](https://enpocourses.github.io/enpo811203/) for more information.
 
 ## Capabilities
 
-- **Energy System Simulation Engine**: Our [Ai4EMetaPSE](https://github.com/ai4energy/Ai4EMetaPSE.jl) is a full-process simulation engine that utilizes equation-based object-oriented modeling based on differential algebraic equations (DAEs) to model energy system components. It is used for steady-state and dynamic simulation of energy systems, handling both continuous-time and discrete-event problems.
+- **ESML v1.9.4 Simulation & Digital Twin Engine**: Unified steady-state Newton, DAE, and EMT (LVRT / PSCAD benchmark) solver backed by 1,070+ zero-debt multi-domain models, external commercial/open solvers (CPLEX, Gurobi, COPT, MOSEK, MindOpt, SCIP), `.esmlx` sealed model delivery, and `.twin.json` export ([docs](https://docs.ai4energy.cn/esml/), early Julia prototype [Ai4EMetaPSE.jl](https://github.com/ai4energy/Ai4EMetaPSE.jl)).
 
-- **Energy System Optimization Engine**: We employ a componentized modeling approach based on hierarchy to handle energy system optimization and design problems using packages like [JuMP.jl](https://github.com/jump-dev/JuMP.jl).
+- **MMPROPS Property Engine**: IAPWS-IF97 water/steam, refrigerants, and GERG natural-gas/binary mixtures via CLI and `libesml_mmprops_ffi.so` C ABI ([docs](https://docs.ai4energy.cn/mmprops/)).
 
-- **Energy System Model Predictive Control**: Based on our simulation engine, we use the optimization engine for parameter identification (model calibration) and develop software for model predictive control of energy systems. We have developed an optimal control package, [OptControl](https://github.com/ai4energy/OptControl.jl). You can find relevant documentation [here](https://ai4energy.github.io/OptControl.jl/dev/).
+- **EMS, VPP & Edge Cabinet Loop**: End-to-end closed-loop workflow spanning ESML physics, DTIL resident digital twins, EMS/VPP day-ahead bidding & OpenADR/IEC-104 dispatch, and bare-metal Edge Cabinet safety-interlocked control.
 
-- **Renewable Energy Component Library**: Our [renewable energy library](https://github.com/ai4energy/Ai4EComponentLib.jl) is suitable for comprehensive energy system simulation and is continually updated.
-
-- **Comprehensive Energy System Virtual Simulation Laboratory**: Our [comprehensive energy system virtual simulation laboratory](https://github.com/ai4energy/Ai4ELab) is designed for comprehensive energy system simulation and is continually updated.
-
-- **Application of Machine Learning Methods**.
-
-- **Smart Energy Management Information System**.
+- **Optimal Control & Julia Ecosystem**: Parameter identification and MPC via [OptControl.jl](https://github.com/ai4energy/OptControl.jl) ([docs](https://ai4energy.github.io/OptControl.jl/dev/)), [Ai4EComponentLib.jl](https://github.com/ai4energy/Ai4EComponentLib.jl), and [Ai4ELab](https://github.com/ai4energy/Ai4ELab).
