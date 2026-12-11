@@ -11,7 +11,7 @@ heroText: Ai4Energy
 tagline: Heading Towards a New Era of Smart Energy
 
 copyright: Copyright © 2019-2026 Ai4Energy
-footer: Theme by <a href="https://theme-hope.vuejs.press/" target="_blank">VuePress Theme Hope</a> | MIT Licensed, Copyright © 2019-present Mr.Hope
+footer: <div><img src="/logo.svg" alt="Ai4Energy" style="height:18px;vertical-align:middle;margin-right:6px;"><span>西安交通大学 · 绿色氢电全国重点实验室</span> | <span>Copyright © 2019-2026 Ai4Energy</span></div>
 ---
 
 # Ai4Energy: Heading Towards a New Era of Smart Energy
