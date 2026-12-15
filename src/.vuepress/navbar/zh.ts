@@ -15,10 +15,6 @@ export const zhNavbar = navbar([
     link: "/docs/",
   },
   {
-    text: "碳中和开源汇编",
-    link: "/awesome-carbon-neutrality/",
-  },
-  {
     text: "联系我们",
     link: "/contactus/",
   },
