@@ -7,14 +7,6 @@ export const zhNavbar = navbar([
     link: "/opensource/",
   },
   {
-    text: "商业方案",
-    link: "/solutions/",
-  },
-  {
-    text: "授权与升级",
-    link: "/licensing/",
-  },
-  {
     text: "文档中心",
     link: "https://docs.ai4energy.cn/",
   },

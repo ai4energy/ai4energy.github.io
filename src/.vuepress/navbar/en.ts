@@ -7,14 +7,6 @@ export const enNavbar = navbar([
     link: "/opensource/",
   },
   {
-    text: "Commercial",
-    link: "/solutions/",
-  },
-  {
-    text: "Licensing",
-    link: "/licensing/",
-  },
-  {
     text: "Docs",
     link: "https://docs.ai4energy.cn/",
   },
