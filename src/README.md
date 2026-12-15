@@ -87,7 +87,7 @@ Ai4Energy 致力于构建下一代**物理机理驱动 + 人工智能增强**的
   </div>
   <div class="ai4e-card">
     <span class="ai4e-badge ai4e-badge-amber">方案 04 · 标准化知识产品</span>
-    <h3>75 卷《模型代码之书》+ 48 小时通关体系课</h3>
+    <h3>75 卷《模型代码之书》（正式出版筹备中）+ 48 小时通关体系课</h3>
     <ul>
       <li><strong>1,179 个求解器真火实跑算例零失败</strong>，覆盖热力、流体、电力、电化学与多能耦合全谱系；</li>
       <li>配套 <strong>3D 互动探索台</strong> 与自动化认证考核体系；</li>
@@ -141,7 +141,7 @@ Ai4Energy 致力于构建下一代**物理机理驱动 + 人工智能增强**的
     </p>
     <div class="ai4e-cta-row">
       <a class="ai4e-btn ai4e-btn-primary" href="https://docs.ai4energy.cn/" target="_blank">前往文档中心 docs.ai4energy.cn</a>
-      <a class="ai4e-btn ai4e-btn-outline" href="mailto:mingtao.li@gmail.com">商务与学术联系：mingtao.li@gmail.com</a>
+      <a class="ai4e-btn ai4e-btn-outline" href="mailto:mingtao@xjtu.edu.cn">商务与学术联系：mingtao@xjtu.edu.cn</a>
       <a class="ai4e-btn ai4e-btn-outline" href="/contactus/">更多联系通道</a>
     </div>
   </div>

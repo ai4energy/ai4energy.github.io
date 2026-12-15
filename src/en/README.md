@@ -129,7 +129,7 @@ Ai4Energy builds physics-grounded, AI-augmented modeling, simulation, and edge c
     </p>
     <div class="ai4e-cta-row">
       <a class="ai4e-btn ai4e-btn-primary" href="https://docs.ai4energy.cn/" target="_blank">Visit docs.ai4energy.cn</a>
-      <a class="ai4e-btn ai4e-btn-outline" href="mailto:mingtao.li@gmail.com">Contact: mingtao.li@gmail.com</a>
+      <a class="ai4e-btn ai4e-btn-outline" href="mailto:mingtao@xjtu.edu.cn">Contact: mingtao@xjtu.edu.cn</a>
     </div>
   </div>
 </div>

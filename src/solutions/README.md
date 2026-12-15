@@ -42,7 +42,7 @@ comment: false
 
 ---
 
-## 4. 75 卷《模型代码之书》+ 48 小时通关体系课
+## 4. 75 卷《模型代码之书》（正式出版筹备中，暂不公开全文）+ 48 小时通关体系课
 
 为能源建模工程师与高校团队打造的标准化、可验证自学与认证体系：
 
@@ -54,6 +54,6 @@ comment: false
 
 <div class="ai4e-cta-row">
   <a class="ai4e-btn ai4e-btn-primary" href="/licensing/">查看三级授权与 17-SKU 升级路径</a>
-  <a class="ai4e-btn ai4e-btn-outline" href="mailto:mingtao.li@gmail.com">商务洽谈：mingtao.li@gmail.com</a>
+  <a class="ai4e-btn ai4e-btn-outline" href="mailto:mingtao@xjtu.edu.cn">商务洽谈：mingtao@xjtu.edu.cn</a>
   <a class="ai4e-btn ai4e-btn-outline" href="https://docs.ai4energy.cn/" target="_blank">查阅技术文档 docs.ai4energy.cn</a>
 </div>

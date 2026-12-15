@@ -26,13 +26,13 @@ Ai4Energy 通过清晰透明的 **三级规模漏斗（`512` → `4,096` → 无
 ## 如何获取与升级
 
 1. **立即体验 Community（512 未知量免费）**：前往 [docs.ai4energy.cn](https://docs.ai4energy.cn/) 查看快速安装指南，或直接访问 [github.com/ai4energy](https://github.com/ai4energy) 获取 `esml-language`、`esml-libraries` 与客户端。
-2. **申请 Academic（4,096 未知量 `.edu.cn` 免费年签）**：使用本人高校 `.edu.cn` 邮箱发送实名申请至 **[mingtao.li@gmail.com](mailto:mingtao.li@gmail.com)**（注明姓名、所在院系与研究方向）。
-3. **采购 ESML Pro（无上限 17-SKU）或硬件/诊断方案**：发送需求简述至 **[mingtao.li@gmail.com](mailto:mingtao.li@gmail.com)**，由 **深圳鼎拓智控科技有限公司（`dingtuo-esml`）** 及交付团队对接选型与授权方案。
+2. **申请 Academic（4,096 未知量 `.edu.cn` 免费年签）**：使用本人高校 `.edu.cn` 邮箱发送实名申请至 **[mingtao@xjtu.edu.cn](mailto:mingtao@xjtu.edu.cn)**（注明姓名、所在院系与研究方向）。
+3. **采购 ESML Pro（无上限 17-SKU）或硬件/诊断方案**：发送需求简述至 **[mingtao@xjtu.edu.cn](mailto:mingtao@xjtu.edu.cn)**，由 **深圳鼎拓智控科技有限公司（`dingtuo-esml`）** 及交付团队对接选型与授权方案。
 
 ---
 
 <div class="ai4e-cta-row">
   <a class="ai4e-btn ai4e-btn-primary" href="https://docs.ai4energy.cn/" target="_blank">前往文档中心 docs.ai4energy.cn</a>
-  <a class="ai4e-btn ai4e-btn-outline" href="mailto:mingtao.li@gmail.com">发邮件申请 / 洽谈：mingtao.li@gmail.com</a>
+  <a class="ai4e-btn ai4e-btn-outline" href="mailto:mingtao@xjtu.edu.cn">发邮件申请 / 洽谈：mingtao@xjtu.edu.cn</a>
   <a class="ai4e-btn ai4e-btn-outline" href="/solutions/">了解四大商业方案</a>
 </div>
