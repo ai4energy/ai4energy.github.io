@@ -14,7 +14,7 @@ actions:
     link: /en/contactus/
 
 copyright: Copyright © 2019-2026 Ai4Energy
-footer: <div><img src="/logo.svg" alt="Ai4Energy" style="height:18px;vertical-align:middle;margin-right:6px;"><span>State Key Laboratory of Green Hydrogen &amp; Electricity, Xi'an Jiaotong University</span> | <span><a href="https://beian.miit.gov.cn/" target="_blank">陕ICP备19000424号-2</a></span> | <span><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302001034" target="_blank"><img src="/assets/image/beianicon.png">陕公网安备 61010302001034号</a></span></div>
+footer: <div style="display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;line-height:1.6;"><span style="display:inline-flex;align-items:center;gap:6px;"><img src="/logo.svg" alt="Ai4Energy" style="height:16px;width:auto;display:inline-block;">State Key Laboratory of Green Hydrogen &amp; Electricity, Xi'an Jiaotong University</span><span style="opacity:.45;">|</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备19000424号-2</a><span style="opacity:.45;">|</span><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302001034" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;"><img src="/assets/image/beianicon.png" alt="公网安备" style="height:15px;width:15px;display:inline-block;margin:0;"><span>陕公网安备 61010302001034号</span></a></div>
 ---
 
 ## Physics-Driven × AI-Enhanced Energy Systems
