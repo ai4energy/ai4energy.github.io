@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" fill="none">
+  <defs>
+    <linearGradient id="ai4e-navy" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E4976"/>
+      <stop offset="100%" stop-color="#0F294A"/>
+    </linearGradient>
+    <linearGradient id="ai4e-gold" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2C97D"/>
+      <stop offset="100%" stop-color="#C8963E"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="32" height="32" rx="8" fill="url(#ai4e-navy)"/>
+  <rect x="2.75" y="2.75" width="30.5" height="30.5" rx="7.25" stroke="#E3B96B" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Stylized geometric energy-equation node / Ding vessel crown -->
+  <path d="M10.5 25L18 10L25.5 25" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.2 20.2H22.8" stroke="url(#ai4e-gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="18" cy="10" r="2.2" fill="#E3B96B"/>
+</svg>

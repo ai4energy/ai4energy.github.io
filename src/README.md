@@ -1,11 +1,11 @@
 ---
 home: true
 title: 主页
-heroImage: /logo.svg
+heroImage: /logo-mark.svg
 heroText: 奔向智慧能源新时代
 tagline: Heading Towards a New Era of Smart Energy
 copyright: 版权所有 © 2019-2026 Ai4Energy
-footer: <div style="display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;line-height:1.6;"><span style="display:inline-flex;align-items:center;gap:6px;"><img src="/logo.svg" alt="Ai4Energy" style="height:16px;width:auto;display:inline-block;">西安交通大学 · 绿色氢电全国重点实验室</span><span style="opacity:.45;">|</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备19000424号-2</a><span style="opacity:.45;">|</span><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302001034" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;"><img src="/assets/image/beianicon.png" alt="公网安备" style="height:15px;width:15px;display:inline-block;margin:0;"><span>陕公网安备 61010302001034号</span></a></div>
+footer: <div style="display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;line-height:1.6;"><span style="display:inline-flex;align-items:center;gap:6px;"><img src="/logo-mark.svg" alt="Ai4Energy" style="height:16px;width:16px;display:inline-block;margin:0;">西安交通大学 · 绿色氢电全国重点实验室</span><span style="opacity:.45;">|</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">陕ICP备19000424号-2</a><span style="opacity:.45;">|</span><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=61010302001034" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;"><img src="/assets/image/beianicon.png" alt="公网安备" style="height:15px;width:15px;display:inline-block;margin:0;"><span>陕公网安备 61010302001034号</span></a></div>
 ---
 
 <div class="ai4e-sovereign">
@@ -29,7 +29,7 @@ footer: <div style="display:inline-flex;align-items:center;justify-content:cente
   <span class="t-dim">"system"</span>:    <span class="t-cmd">"PEGASE-9241"</span>,
   <span class="t-dim">"unknowns"</span>:  <span class="t-num">194664</span>,
   <span class="t-dim">"converged"</span>: <span class="t-ok">true</span>,
-  <span class="t-dim">"iterations"</span>:<span class="t-num">6</span>,
+  <span class="t-dim">"iterations"</span>: <span class="t-num">6</span>,
   <span class="t-dim">"residual"</span>:  <span class="t-ok">2.597e-12</span>,
   <span class="t-dim">"jacobian"</span>:  <span class="t-num">"4.03x parallel"</span>,
   <span class="t-dim">"solve_s"</span>:   <span class="t-num">3.21</span>

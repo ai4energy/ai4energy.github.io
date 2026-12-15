@@ -141,13 +141,13 @@
   color: #0284c7 !important;
 }
 
-/* Aerospace Sapphire Proof Terminal (Rich Royal Blue, Zero Black) */
+/* Luminous Aerospace Sapphire Proof Terminal (Bright Royal Blue + Champagne Gold, Zero Black) */
 .ai4e-term {
-  background: linear-gradient(155deg, #102a4c 0%, #173b66 100%);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: linear-gradient(155deg, #16385c 0%, #1e4976 100%);
+  border: 1px solid rgba(56, 189, 248, 0.32);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 20px 44px rgba(15, 41, 74, 0.18);
+  box-shadow: 0 18px 42px rgba(22, 56, 92, 0.16);
 }
 
 .ai4e-term-bar {
@@ -155,11 +155,11 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.65rem 1.05rem;
-  background: rgba(12, 34, 62, 0.72);
-  border-bottom: 1px solid rgba(125, 211, 252, 0.16);
+  background: rgba(15, 41, 74, 0.55);
+  border-bottom: 1px solid rgba(186, 230, 253, 0.18);
   font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
   font-size: 0.74rem;
-  color: #93c5fd;
+  color: #bae6fd;
 }
 
 .ai4e-term-dots {
@@ -172,32 +172,37 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: rgba(147, 197, 253, 0.45);
+  background: rgba(186, 230, 253, 0.5);
 }
 
 .ai4e-term-body {
-  padding: 1.2rem 1.3rem;
+  padding: 1.25rem 1.35rem;
   margin: 0;
   font-family: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
   font-size: 0.81rem;
-  line-height: 1.66;
+  line-height: 1.68;
   color: #e0f2fe;
   overflow-x: auto;
   background: transparent !important;
 }
 
 .ai4e-term-body .t-cmd { color: #ffffff; font-weight: 600; }
-.ai4e-term-body .t-dim { color: #93c5fd; }
+.ai4e-term-body .t-dim { color: #bae6fd; }
 .ai4e-term-body .t-ok  { color: #6ee7b7; font-weight: 700; }
-.ai4e-term-body .t-num { color: #fcd34d; font-weight: 700; }
+.ai4e-term-body .t-num { color: #e3b96b; font-weight: 700; }
 
-/* Metrics Strip */
+/* Metrics Strip with Subtle Architectural Left-Bar Anchors */
 .ai4e-metrics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
   padding: 2.3rem 0;
   border-bottom: 1px solid #e2e8f0;
+}
+
+.ai4e-metrics > div {
+  border-left: 2px solid rgba(2, 132, 199, 0.25);
+  padding-left: 1rem;
 }
 
 @media (max-width: 820px) {
@@ -218,13 +223,18 @@
   margin-top: 0.25rem;
 }
 
-/* De-boxed 01/02/03 Architectural Grid */
+/* De-boxed 01/02/03 Architectural Grid — Strict Bottom CTA Alignment */
 .ai4e-pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2.6rem;
   padding: 2.8rem 0 2.5rem;
   border-bottom: 1px solid #e2e8f0;
+}
+
+.ai4e-pillar {
+  display: flex;
+  flex-direction: column;
 }
 
 @media (max-width: 900px) {
@@ -249,10 +259,11 @@
 }
 
 .ai4e-pillar p {
+  flex: 1 1 auto;
   font-size: 0.91rem;
   line-height: 1.74;
   color: #475569;
-  margin: 0 0 0.9rem;
+  margin: 0 0 1.1rem;
 }
 
 .ai4e-pillar code {
@@ -314,6 +325,7 @@
 .ai4e-links-inline {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 1.25rem;
   font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
   font-size: 0.82rem;
@@ -327,4 +339,16 @@
 
 .ai4e-links-inline a:hover {
   color: #0284c7 !important;
+}
+
+/* Pixel-perfect footer & PSB icon baseline alignment */
+.vp-footer img {
+  margin: 0 !important;
+  vertical-align: middle !important;
+  display: inline-block !important;
+}
+.vp-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
