@@ -1,4 +1,207 @@
 // place your custom styles here
-body { 
-    font-family: STFangSong, Helvetica, Arial, Vernada, Tahoma, STXihei, 'Microsoft YaHei', 'Songti SC', SimSun, Heiti, sans-serif;
-    counter-reset: eqnum; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+  counter-reset: eqnum;
+}
+
+.vp-hero-info-wrapper {
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(9, 109, 217, 0.14),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(14, 165, 233, 0.12),
+      transparent 46%
+    ),
+    linear-gradient(180deg, rgba(9, 109, 217, 0.05) 0%, transparent 100%);
+}
+
+html[data-theme="dark"] .vp-hero-info-wrapper {
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(56, 189, 248, 0.16),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(14, 165, 233, 0.12),
+      transparent 48%
+    ),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, transparent 100%);
+}
+
+.ai4e-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.ai4e-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.ai4e-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.ai4e-card {
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  background: var(--bg-color-secondary, #f8fafc);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ai4e-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--theme-color, #096dd9);
+  box-shadow: 0 10px 24px rgba(9, 109, 217, 0.09);
+}
+
+.ai4e-card-highlight {
+  border: 2px solid var(--theme-color, #096dd9);
+  background: linear-gradient(
+    135deg,
+    rgba(9, 109, 217, 0.06),
+    rgba(14, 165, 233, 0.03)
+  );
+}
+
+.ai4e-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.18rem 0.62rem;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
+  background: rgba(9, 109, 217, 0.12);
+  color: var(--theme-color, #096dd9);
+}
+
+.ai4e-badge-green {
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+
+.ai4e-badge-amber {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+}
+
+html[data-theme="dark"] .ai4e-badge-green {
+  color: #34d399;
+}
+
+html[data-theme="dark"] .ai4e-badge-amber {
+  color: #fbbf24;
+}
+
+.ai4e-card h3 {
+  margin-top: 0.2rem !important;
+  margin-bottom: 0.55rem !important;
+  font-size: 1.12rem;
+}
+
+.ai4e-card p {
+  margin: 0.4rem 0;
+  line-height: 1.65;
+  font-size: 0.94rem;
+}
+
+.ai4e-card ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.ai4e-tier-num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--theme-color, #096dd9);
+  line-height: 1.2;
+  margin: 0.35rem 0;
+}
+
+.ai4e-brand-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 16px;
+  padding: 1.4rem 1.6rem;
+  margin: 1.5rem 0;
+  background: linear-gradient(
+    135deg,
+    rgba(9, 109, 217, 0.06) 0%,
+    rgba(16, 185, 129, 0.04) 100%
+  );
+}
+
+.ai4e-brand-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--theme-color, #096dd9);
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.ai4e-brand-full {
+  width: 180px;
+  max-width: 100%;
+  border-radius: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ai4e-brand-body {
+  flex: 1;
+  min-width: 240px;
+}
+
+.ai4e-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.ai4e-btn {
+  display: inline-block;
+  padding: 0.55rem 1.15rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.93rem;
+  text-decoration: none !important;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ai4e-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.ai4e-btn-primary {
+  background: var(--theme-color, #096dd9);
+  color: #ffffff !important;
+}
+
+.ai4e-btn-outline {
+  border: 1px solid var(--theme-color, #096dd9);
+  color: var(--theme-color, #096dd9) !important;
+  background: transparent;
+}

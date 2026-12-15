@@ -7,10 +7,8 @@ export default hopeTheme({
 
   author: {
     name: "Ai4Energy",
-    url: "https://ai4energy.cn",
+    url: "https://www.ai4energy.cn",
   },
-
-  iconAssets: "fontawesome-with-brands",
 
   logo: "/logo.svg",
 

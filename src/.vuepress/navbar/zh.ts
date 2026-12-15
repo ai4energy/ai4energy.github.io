@@ -3,48 +3,31 @@ import { navbar } from "vuepress-theme-hope";
 export const zhNavbar = navbar([
   "/",
   {
-    text: "课程",
-    icon: "chalkboard-user",
-    link: "/courses/",
+    text: "开源生态",
+    link: "/opensource/",
   },
   {
-    text: "路线图",
-    icon: "chart-line",
-    link: "/roadmap/",
+    text: "商业方案",
+    link: "/solutions/",
   },
   {
-    text: "Ai4E文档",
-    icon: "book",
+    text: "授权与升级",
+    link: "/licensing/",
+  },
+  {
+    text: "文档中心",
+    link: "https://docs.ai4energy.cn/",
+  },
+  {
+    text: "Ai4E教程",
     link: "/docs/",
   },
   {
-    text: "组件库",
-    icon: "puzzle-piece",
-    link: "/ai4ecomplib/",
-  },
-  {
-    text: "虚拟实验室",
-    icon: "flask",
-    link: "/ai4elab/",
-  },
-  {
     text: "碳中和开源汇编",
-    icon: "share-nodes",
     link: "/awesome-carbon-neutrality/",
   },
   {
-    text: "新闻",
-    icon: "newspaper",
-    link: "/news/",
-  },
-  {
-    text: "赞助商专属",
-    icon: "trophy",
-    link: "/sponsors/",
-  },
-  {
     text: "联系我们",
-    icon: "envelope",
     link: "/contactus/",
   },
 ]);
