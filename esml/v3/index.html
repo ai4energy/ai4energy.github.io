@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ESML v3.0 能源系统建模语言规范 · Ai4Energy</title>
+  <meta name="description" content="ESML v3.0（Energy System Modeling Language）官方命名空间与语言规范说明页面。" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --brand: #1e5fa8;
+      --brand-dark: #15467d;
+      --brand-soft: #eef4fb;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5a6778;
+      --border: #dde4ee;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #123c6d 0%, #1e5fa8 100%);
+      color: #fff;
+      padding: 40px 24px 36px;
+      border-bottom: 4px solid #0e2f56;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+    }
+    .nav a {
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+    .nav a:hover { color: #fff; text-decoration: underline; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.9);
+    }
+    .ns-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      color: #fff;
+      word-break: break-all;
+    }
+    .badge {
+      background: #ffffff;
+      color: var(--brand-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: sans-serif;
+    }
+    main {
+      padding: 28px 24px 56px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: var(--brand-dark);
+      border-left: 4px solid var(--brand);
+      padding-left: 12px;
+    }
+    p { margin: 0 0 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .pill-card {
+      background: var(--brand-soft);
+      border: 1px solid #d4e3f5;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .pill-card strong {
+      display: block;
+      color: var(--brand-dark);
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+    .pill-card span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    pre {
+      margin: 8px 0 0;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .file-btn {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--brand);
+      color: var(--brand-dark);
+      background: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .file-btn:hover {
+      background: var(--brand);
+      color: #fff;
+    }
+    footer {
+      text-align: center;
+      padding: 20px 24px 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--brand); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <a class="brand" href="https://www.ai4energy.cn/">
+          <img src="/logo-mark.svg" alt="Ai4Energy" />
+          <span>Ai4Energy · 能源系统建模语言</span>
+        </a>
+        <nav class="nav">
+          <a href="https://www.ai4energy.cn/">官网首页</a>
+          <a href="https://docs.ai4energy.cn/">文档中心</a>
+          <a href="https://www.ai4energy.cn/contactus/">联系我们</a>
+        </nav>
+      </div>
+      <h1>ESML v3.0 规范与官方命名空间</h1>
+      <p class="subtitle">Energy System Modeling Language（能源系统建模语言）——面向机理仿真、动态控制、优化调度与多物理场耦合的双态声明式建模标准。</p>
+      <div class="ns-box">
+        <span class="badge">XML 命名空间</span>
+        <span>https://www.ai4energy.cn/esml/v3</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="card">
+        <h2>一、命名空间说明</h2>
+        <p>本页面是 <strong>ESML v3.0</strong> 规范文档及标准 XML 命名空间 <code>https://www.ai4energy.cn/esml/v3</code> 的官方标识地址。所有符合 ESML v3.0 标准的交换文档（<code>.esml.xml</code>）均在根元素声明该命名空间，用于唯一标识语言版本、结构语义与自动化校验。</p>
+        <div class="grid">
+          <div class="pill-card">
+            <strong>双态等价表达</strong>
+            <span>紧凑文本态（ESML-T，<code>.esml</code>）与标准 XML 态（<code>.esml.xml</code>）共享同一语法树，可无损互转。</span>
+          </div>
+          <div class="pill-card">
+            <strong>统一求解内核</strong>
+            <span>同一份模型文件支持稳态求解、动态 DAE 仿真、非线性优化、混合整数规划与参数估计。</span>
+          </div>
+          <div class="pill-card">
+            <strong>物理量纲内建</strong>
+            <span>原生支持国际单位制与工程单位换算、多流体热物性调用及端口守恒连接语义。</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>二、双态语法示例（等价互转）</h2>
+        <p>同一个加热器热平衡模型，既可以写成简洁易读的 <strong>ESML-T</strong> 紧凑文本，也可以通过 Python（<code>pylura</code>）或命令行工具一键导出为标准 <strong>ESML v3 XML</strong>：</p>
+        <div class="two-col">
+          <div>
+            <div class="label">ESML-T 紧凑文本（HeaterBalance.esml）</div>
+<pre>esml HeaterBalance version "3.0" {
+  param T_in = 300.0
+  param dT = 25.0
+  var T_out = 300.0
+  eq T_out == T_in + dT
+  task steady
+}</pre>
+          </div>
+          <div>
+            <div class="label">标准 XML 交换格式（HeaterBalance.esml.xml）</div>
+<pre>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;esml xmlns="https://www.ai4energy.cn/esml/v3"
+      version="3.0" name="HeaterBalance"&gt;
+  &lt;param name="T_in" value="300.0"/&gt;
+  &lt;param name="dT" value="25.0"/&gt;
+  &lt;var name="T_out" init="300.0"/&gt;
+  &lt;eq&gt;T_out == T_in + dT&lt;/eq&gt;
+  &lt;task kind="steady"/&gt;
+&lt;/esml&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>三、Python 建模接口（pylura）</h2>
+        <p>使用 Python 接口 <code>pylura</code> 编写模型后，可直接调用 <code>m.show()</code> 查看结构、<code>m.solve()</code> 执行求解，或通过 <code>m.to_xml()</code> 导出符合本命名空间标准的 ESML v3 XML 文档：</p>
+<pre>from pylura import Model
+
+m = Model("HeaterBalance", remote=False)
+T_in = m.Param(300.0, name="T_in")
+dT = m.Param(25.0, name="dT")
+T_out = m.Var(300.0, name="T_out")
+m.Equation(T_out == T_in + dT)
+
+m.show()
+sol = m.solve(disp=True)
+xml_text = m.to_xml()   # 自动带 xmlns="https://www.ai4energy.cn/esml/v3"</pre>
+      </section>
+
+      <section class="card">
+        <h2>四、标准定义文件下载</h2>
+        <p>以下机器可读规范文件与 ESML v3.0 编译器及校验器保持同步，可直接用于编辑器补全、静态校验与跨平台模型交换：</p>
+        <div class="files">
+          <a class="file-btn" href="./esml-v3-canonical.xsd">W3C XML Schema (esml-v3-canonical.xsd)</a>
+          <a class="file-btn" href="./esml-v3-core.json">核心元素与诊断规范 (esml-v3-core.json)</a>
+          <a class="file-btn" href="./esml-t-v3.ebnf">ESML-T 紧凑语法 (esml-t-v3.ebnf)</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Ai4Energy 能源系统智能计算团队 · 西安交通大学 · <a href="https://www.ai4energy.cn/">www.ai4energy.cn</a>
+  </footer>
+</body>
+</html>
