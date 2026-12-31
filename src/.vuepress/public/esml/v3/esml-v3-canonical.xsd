@@ -1,0 +1,1571 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AUTO-GENERATED FROM spec/esml-v3-core.json — DO NOT EDIT -->
+<!-- ESML Open Standard v3.0.0 | SSOT SHA-256: 9f7ee471e780d114bbf168f10ab1d3a69150bb19ad5eab5d15721dcb16d07d50 -->
+<!-- Policy: Closed W3C XSD 1.0 | Zero wildcard attributes anywhere | Exact case-sensitive matching -->
+<xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:esml="https://www.ai4energy.cn/esml/v3"
+    targetNamespace="https://www.ai4energy.cn/esml/v3"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified"
+    version="3.0.0">
+
+  <!-- ==================== Root Elements ==================== -->
+  <xs:element name="esml" type="esml:EsmlType"/>
+  <xs:element name="project" type="esml:ProjectType"/>
+
+  <!-- ==================== Scalar Simple Types ==================== -->
+  <xs:simpleType name="IdentScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z_][A-Za-z0-9_]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PathScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z_][A-Za-z0-9_]*(\[[A-Za-z0-9_,'\s:]+\])?(\.[A-Za-z_][A-Za-z0-9_]*(\[[A-Za-z0-9_,'\s:]+\])?)*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PathListScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z_][A-Za-z0-9_\[\],'\.]*(\s*,\s*[A-Za-z_][A-Za-z0-9_\[\],'\.]*)*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="IdentListScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z_][A-Za-z0-9_]*(\s*,\s*[A-Za-z_][A-Za-z0-9_]*)*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TableNameScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TableColRefScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*:[A-Za-z_][A-Za-z0-9_]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="IndexBindingScalar">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+  <xs:simpleType name="RangeExprScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(-?[0-9]+|[A-Za-z_][A-Za-z0-9_]*)\.\.(-?[0-9]+|[A-Za-z_][A-Za-z0-9_]*)"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="UnitExprScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9_*/^()\-]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ExprScalar">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+  <xs:simpleType name="BoolScalar">
+    <xs:restriction base="xs:boolean">
+      <xs:pattern value="(true|false)"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="IntScalar">
+    <xs:restriction base="xs:integer">
+      <xs:pattern value="-?[0-9]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PosIntScalar">
+    <xs:restriction base="xs:positiveInteger">
+      <xs:pattern value="[1-9][0-9]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="FloatScalar">
+    <xs:restriction base="xs:double">
+      <xs:pattern value="-?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ValueScalar">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+  <xs:simpleType name="Sha256HexScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9a-f]{64}"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RelativeHrefScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9_]([A-Za-z0-9_\-]|\.[A-Za-z0-9_\-])*(/[A-Za-z0-9_]([A-Za-z0-9_\-]|\.[A-Za-z0-9_\-])*)*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="FmuRefScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="fmu:[A-Za-z0-9_]([A-Za-z0-9_\-]|\.[A-Za-z0-9_\-])*(/[A-Za-z0-9_]([A-Za-z0-9_\-]|\.[A-Za-z0-9_\-])*)*\.fmu"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="LibraryCoordScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*@[0-9]+(\.[0-9]+){0,2}(-[A-Za-z0-9.-]+)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SemVerScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?(\+[A-Za-z0-9.-]+)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="UriScalar">
+    <xs:restriction base="xs:anyURI">
+      <xs:pattern value="https?://[A-Za-z0-9._\-/:#?&amp;=]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DurationScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?(ns|us|ms|s|min|h|d)"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StoichSpecScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9_]+:-?[0-9]+(\.[0-9]+)?(\s*,\s*[A-Za-z0-9_]+:-?[0-9]+(\.[0-9]+)?)*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SetMemberLitScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="'[^'\r\n]+'"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MemberListScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^,\r\n]+(\s*,\s*[^,\r\n]+)*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TextScalar">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+  <xs:simpleType name="ExtensionNsScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(https?://[A-Za-z0-9._\-/:#?&amp;=]+|[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+)"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ConnectionRefScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*(-&gt;[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*)?"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="WaypointsScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="-?([0-9]+(\.[0-9]*)?|\.[0-9]+),-?([0-9]+(\.[0-9]*)?|\.[0-9]+)(;-?([0-9]+(\.[0-9]*)?|\.[0-9]+),-?([0-9]+(\.[0-9]*)?|\.[0-9]+))*"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="FloatListScalar">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="-?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?(\s*,\s*-?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?)*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ==================== Enum Simple Types ==================== -->
+  <xs:simpleType name="VarRoleEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="algebraic"/>
+      <xs:enumeration value="state"/>
+      <xs:enumeration value="discrete"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="IntegralityEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="continuous"/>
+      <xs:enumeration value="integer"/>
+      <xs:enumeration value="binary"/>
+      <xs:enumeration value="semiContinuous"/>
+      <xs:enumeration value="semiInteger"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PortRoleEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="potential"/>
+      <xs:enumeration value="flow"/>
+      <xs:enumeration value="stream"/>
+      <xs:enumeration value="signal"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CausalityEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="local"/>
+      <xs:enumeration value="input"/>
+      <xs:enumeration value="output"/>
+      <xs:enumeration value="independent"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="FlowDirectionEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="inlet"/>
+      <xs:enumeration value="outlet"/>
+      <xs:enumeration value="bidirectional"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SetKindEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="discrete"/>
+      <xs:enumeration value="ordered"/>
+      <xs:enumeration value="cyclic"/>
+      <xs:enumeration value="time"/>
+      <xs:enumeration value="continuous"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ObjSenseEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="min"/>
+      <xs:enumeration value="max"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TaskKindEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="simulate"/>
+      <xs:enumeration value="steady"/>
+      <xs:enumeration value="optimize"/>
+      <xs:enumeration value="estimate"/>
+      <xs:enumeration value="control"/>
+      <xs:enumeration value="sensitivity"/>
+      <xs:enumeration value="validate"/>
+      <xs:enumeration value="surrogate"/>
+      <xs:enumeration value="linearize"/>
+      <xs:enumeration value="modal"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TableFormatEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="csv"/>
+      <xs:enumeration value="tsv"/>
+      <xs:enumeration value="arrowIpc"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ExtrapPolicyEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="error"/>
+      <xs:enumeration value="clamp"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RiskMeasureEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="expected"/>
+      <xs:enumeration value="cvar"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="AmbiguityKindEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="none"/>
+      <xs:enumeration value="wasserstein"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="WassersteinOrderEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="1"/>
+      <xs:enumeration value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="WassersteinNormEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="l1"/>
+      <xs:enumeration value="lInf"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RobustSetKindEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="box"/>
+      <xs:enumeration value="budget"/>
+      <xs:enumeration value="ellipsoidal"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RobustFormulationEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="additive"/>
+      <xs:enumeration value="multiplicative"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="OptimismEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="optimistic"/>
+      <xs:enumeration value="pessimistic"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DiscretizeMethodEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="fvmUpwind"/>
+      <xs:enumeration value="bfdm"/>
+      <xs:enumeration value="cfdm"/>
+      <xs:enumeration value="lobattoOcfe"/>
+      <xs:enumeration value="radauCollocation"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="FunctionKindEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="pure"/>
+      <xs:enumeration value="external"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DisciplineEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="electrical"/>
+      <xs:enumeration value="thermal"/>
+      <xs:enumeration value="fluid"/>
+      <xs:enumeration value="mechanical"/>
+      <xs:enumeration value="chemical"/>
+      <xs:enumeration value="control"/>
+      <xs:enumeration value="market"/>
+      <xs:enumeration value="multi"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PropertyProviderEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="mmprops"/>
+      <xs:enumeration value="builtinIf97"/>
+      <xs:enumeration value="externalPlugin"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PropertyMethodEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="IAPWS95"/>
+      <xs:enumeration value="IAPWS-IF97"/>
+      <xs:enumeration value="GERG2008"/>
+      <xs:enumeration value="PC-SAFT"/>
+      <xs:enumeration value="PR"/>
+      <xs:enumeration value="SRK"/>
+      <xs:enumeration value="NRTL"/>
+      <xs:enumeration value="UNIQUAC"/>
+      <xs:enumeration value="WILSON"/>
+      <xs:enumeration value="IDEAL"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GibbsDuhemGateEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="consistentOnly"/>
+      <xs:enumeration value="quarantineReport"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ReactionRateKindEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="kinetic"/>
+      <xs:enumeration value="equilibrium"/>
+      <xs:enumeration value="conversion"/>
+      <xs:enumeration value="gibbs"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="FmuModeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="cs"/>
+      <xs:enumeration value="me"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CoSimCoordEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="jacobi"/>
+      <xs:enumeration value="gaussSeidel"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="StabilityTierEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="core"/>
+      <xs:enumeration value="official"/>
+      <xs:enumeration value="stableExt"/>
+      <xs:enumeration value="experimentalExt"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PartitionStrategyEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="monolithic"/>
+      <xs:enumeration value="partitioned"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SolverNameEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="tsit5"/>
+      <xs:enumeration value="rodas5p"/>
+      <xs:enumeration value="fbdf"/>
+      <xs:enumeration value="radau"/>
+      <xs:enumeration value="pureLp"/>
+      <xs:enumeration value="pureMilp"/>
+      <xs:enumeration value="pureNlp"/>
+      <xs:enumeration value="benders"/>
+      <xs:enumeration value="kktMpec"/>
+      <xs:enumeration value="ccg"/>
+      <xs:enumeration value="ipopt"/>
+      <xs:enumeration value="highs"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DecompositionMethodEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="extensive"/>
+      <xs:enumeration value="benders"/>
+      <xs:enumeration value="ph"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GdpReformulationEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="bigM"/>
+      <xs:enumeration value="hull"/>
+      <xs:enumeration value="lbb"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="BilevelReformulationEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="strongDuality"/>
+      <xs:enumeration value="bigMKkt"/>
+      <xs:enumeration value="ccg"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ChildOrderEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="sequence"/>
+      <xs:enumeration value="repeatableChoice"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="EquipmentClassEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="vessel"/>
+      <xs:enumeration value="reactor"/>
+      <xs:enumeration value="column"/>
+      <xs:enumeration value="exchanger"/>
+      <xs:enumeration value="pump"/>
+      <xs:enumeration value="compressor"/>
+      <xs:enumeration value="turbine"/>
+      <xs:enumeration value="valve"/>
+      <xs:enumeration value="pipe"/>
+      <xs:enumeration value="junction"/>
+      <xs:enumeration value="furnace"/>
+      <xs:enumeration value="electrical"/>
+      <xs:enumeration value="machine"/>
+      <xs:enumeration value="instrument"/>
+      <xs:enumeration value="control"/>
+      <xs:enumeration value="source"/>
+      <xs:enumeration value="sink"/>
+      <xs:enumeration value="package"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ValveVariantEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="gate"/>
+      <xs:enumeration value="globe"/>
+      <xs:enumeration value="ball"/>
+      <xs:enumeration value="butterfly"/>
+      <xs:enumeration value="control"/>
+      <xs:enumeration value="check"/>
+      <xs:enumeration value="psv"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ActuatorKindEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="handwheel"/>
+      <xs:enumeration value="pneumatic"/>
+      <xs:enumeration value="electric"/>
+      <xs:enumeration value="hydraulic"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ViewModeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="iso2d"/>
+      <xs:enumeration value="cutaway25d"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PortSideEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="left"/>
+      <xs:enumeration value="right"/>
+      <xs:enumeration value="top"/>
+      <xs:enumeration value="bottom"/>
+      <xs:enumeration value="center"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="NozzleStyleEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="flange"/>
+      <xs:enumeration value="weld"/>
+      <xs:enumeration value="signal"/>
+      <xs:enumeration value="threaded"/>
+      <xs:enumeration value="bushing"/>
+      <xs:enumeration value="none"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="CanvasMediumEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="steam"/>
+      <xs:enumeration value="water"/>
+      <xs:enumeration value="gas"/>
+      <xs:enumeration value="power"/>
+      <xs:enumeration value="h2"/>
+      <xs:enumeration value="signal"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="OverlayKindEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="badge"/>
+      <xs:enumeration value="gauge"/>
+      <xs:enumeration value="sparkline"/>
+      <xs:enumeration value="heatMap"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SosTypeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="sos1"/>
+      <xs:enumeration value="sos2"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MultiObjMethodEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="lexicographic"/>
+      <xs:enumeration value="epsilonConstraint"/>
+      <xs:enumeration value="weightedSum"/>
+      <xs:enumeration value="paretoSweep"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RandomDistributionEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="discrete"/>
+      <xs:enumeration value="normal"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ==================== Element Complex Types ==================== -->
+  <xs:complexType name="EsmlType">
+    <xs:sequence>
+      <xs:element name="metadata" type="esml:MetadataType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="imports" type="esml:ImportsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="extensions" type="esml:ExtensionsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="units" type="esml:UnitsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="types" type="esml:TypesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="tables" type="esml:TablesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="sets" type="esml:SetsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="materialPackages" type="esml:MaterialPackagesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="reactionSets" type="esml:ReactionSetsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="portTypes" type="esml:PortTypesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="functions" type="esml:FunctionsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="models" type="esml:ModelsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="systems" type="esml:SystemsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="tasks" type="esml:TasksType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="schema" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="esml/v3"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="version" type="esml:SemVerScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="MetadataType">
+    <xs:sequence>
+      <xs:element name="title" type="esml:TitleType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="description" type="esml:DescriptionType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="author" type="esml:AuthorType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="license" type="esml:LicenseType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="source" type="esml:SourceType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="provenance" type="esml:ProvenanceType" minOccurs="0" maxOccurs="1"/>
+      <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TitleType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string"/>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="DescriptionType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string"/>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="AuthorType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string"/>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="LicenseType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string"/>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="SourceType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string"/>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="ProvenanceType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string"/>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="ImportsType">
+    <xs:sequence>
+      <xs:element name="import" type="esml:ImportType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ImportType">
+    <xs:attribute name="package" type="esml:LibraryCoordScalar" use="required"/>
+    <xs:attribute name="sha256" type="esml:Sha256HexScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ExtensionsType">
+    <xs:sequence>
+      <xs:element name="extension" type="esml:ExtensionType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ExtensionType">
+    <xs:sequence>
+      <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="ns" type="esml:ExtensionNsScalar" use="required"/>
+    <xs:attribute name="tier" type="esml:StabilityTierEnum" use="required"/>
+    <xs:attribute name="required" type="esml:BoolScalar" use="optional" default="true"/>
+  </xs:complexType>
+  <xs:complexType name="UnitsType">
+    <xs:sequence>
+      <xs:element name="unit" type="esml:UnitType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="UnitType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="base" type="esml:UnitExprScalar" use="required"/>
+    <xs:attribute name="scale" type="esml:FloatScalar" use="optional" default="1.0"/>
+    <xs:attribute name="offset" type="esml:FloatScalar" use="optional" default="0.0"/>
+    <xs:attribute name="affine" type="esml:BoolScalar" use="optional" default="false"/>
+  </xs:complexType>
+  <xs:complexType name="TypesType">
+    <xs:sequence>
+      <xs:element name="type" type="esml:TypeType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TypeType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+    <xs:attribute name="integrality" type="esml:IntegralityEnum" use="optional"/>
+    <xs:attribute name="lower" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="upper" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="default" type="esml:ValueScalar" use="optional"/>
+    <xs:attribute name="nominal" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="affine" type="esml:BoolScalar" use="optional" default="false"/>
+    <xs:attribute name="enum" type="esml:IdentListScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="TablesType">
+    <xs:sequence>
+      <xs:element name="table" type="esml:TableType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TableType">
+    <xs:sequence>
+      <xs:element name="column" type="esml:ColumnType" minOccurs="1" maxOccurs="unbounded"/>
+      <xs:element name="row" type="esml:RowType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:TableNameScalar" use="required"/>
+    <xs:attribute name="href" type="esml:RelativeHrefScalar" use="optional"/>
+    <xs:attribute name="format" type="esml:TableFormatEnum" use="optional"/>
+    <xs:attribute name="sha256" type="esml:Sha256HexScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ColumnType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="type" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="isSymbol" type="esml:BoolScalar" use="optional" default="false"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+    <xs:attribute name="isKey" type="esml:BoolScalar" use="optional" default="false"/>
+  </xs:complexType>
+  <xs:complexType name="RowType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string"/>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="SetsType">
+    <xs:sequence>
+      <xs:element name="set" type="esml:SetType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SetType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="kind" type="esml:SetKindEnum" use="optional" default="discrete"/>
+    <xs:attribute name="over" type="esml:IdentListScalar" use="optional"/>
+    <xs:attribute name="elements" type="esml:MemberListScalar" use="optional"/>
+    <xs:attribute name="range" type="esml:RangeExprScalar" use="optional"/>
+    <xs:attribute name="sourceTable" type="esml:TableNameScalar" use="optional"/>
+    <xs:attribute name="keyCols" type="esml:IdentListScalar" use="optional"/>
+    <xs:attribute name="lower" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="upper" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+    <xs:attribute name="start" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="sampleStep" type="esml:DurationScalar" use="optional"/>
+    <xs:attribute name="count" type="esml:ExprScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="MaterialPackagesType">
+    <xs:sequence>
+      <xs:element name="materialPackage" type="esml:MaterialPackageType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MaterialPackageType">
+    <xs:sequence>
+      <xs:element name="description" type="esml:DescriptionType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="binaryParams" type="esml:BinaryParamsType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="provider" type="esml:PropertyProviderEnum" use="required"/>
+    <xs:attribute name="method" type="esml:PropertyMethodEnum" use="required"/>
+    <xs:attribute name="components" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="phases" type="esml:IdentListScalar" use="optional" default="V,L"/>
+    <xs:attribute name="mixtureFile" type="esml:RelativeHrefScalar" use="optional"/>
+    <xs:attribute name="overlayDir" type="esml:RelativeHrefScalar" use="optional"/>
+    <xs:attribute name="gibbsDuhemGate" type="esml:GibbsDuhemGateEnum" use="optional" default="consistentOnly"/>
+    <xs:attribute name="requireFinite" type="esml:BoolScalar" use="optional" default="true"/>
+    <xs:attribute name="sha256" type="esml:Sha256HexScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="BinaryParamsType">
+    <xs:sequence>
+      <xs:element name="bip" type="esml:BipType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="sourceTable" type="esml:TableNameScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="BipType">
+    <xs:attribute name="comp1" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="comp2" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="kij" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="a12" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="a21" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="b12" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="b21" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="bUnit" type="esml:UnitExprScalar" use="optional"/>
+    <xs:attribute name="alpha12" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="provenance" type="esml:TextScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="ReactionSetsType">
+    <xs:sequence>
+      <xs:element name="reactionSet" type="esml:ReactionSetType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ReactionSetType">
+    <xs:sequence>
+      <xs:element name="description" type="esml:DescriptionType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="reaction" type="esml:ReactionType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="components" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="checkBalance" type="esml:BoolScalar" use="optional" default="true"/>
+  </xs:complexType>
+  <xs:complexType name="ReactionType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="stoich" type="esml:StoichSpecScalar" use="required"/>
+    <xs:attribute name="rateKind" type="esml:ReactionRateKindEnum" use="required"/>
+    <xs:attribute name="rateExpr" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="approach" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="approachUnit" type="esml:UnitExprScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="PortTypesType">
+    <xs:sequence>
+      <xs:element name="portType" type="esml:PortTypeType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PortTypeType">
+    <xs:sequence>
+      <xs:element name="description" type="esml:DescriptionType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="portVariables" type="esml:PortVariablesType" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="family" type="esml:IdentScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="PortVariablesType">
+    <xs:sequence>
+      <xs:element name="portVariable" type="esml:PortVariableType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PortVariableType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="type" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="portRole" type="esml:PortRoleEnum" use="required"/>
+    <xs:attribute name="causality" type="esml:CausalityEnum" use="optional" default="local"/>
+    <xs:attribute name="over" type="esml:IdentListScalar" use="optional"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+    <xs:attribute name="initial" type="esml:ValueScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="FunctionsType">
+    <xs:sequence>
+      <xs:element name="function" type="esml:FunctionType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="FunctionType">
+    <xs:sequence>
+      <xs:element name="description" type="esml:DescriptionType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="inputs" type="esml:InputsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="outputs" type="esml:OutputsType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="body" type="esml:BodyType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="extern" type="esml:ExternType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="derivatives" type="esml:DerivativesType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="kind" type="esml:FunctionKindEnum" use="optional" default="pure"/>
+  </xs:complexType>
+  <xs:complexType name="InputsType">
+    <xs:sequence>
+      <xs:element name="arg" type="esml:ArgType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="OutputsType">
+    <xs:sequence>
+      <xs:element name="arg" type="esml:ArgType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArgType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="type" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="over" type="esml:IdentListScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="BodyType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="output" type="esml:IdentScalar" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="ExternType">
+    <xs:attribute name="library" type="esml:RelativeHrefScalar" use="required"/>
+    <xs:attribute name="symbol" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="sha256" type="esml:Sha256HexScalar" use="required"/>
+    <xs:attribute name="manifest" type="esml:RelativeHrefScalar" use="required"/>
+    <xs:attribute name="abiVersion" type="esml:PosIntScalar" use="optional" default="1"/>
+    <xs:attribute name="partialsSymbol" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="hessianSymbol" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="hvpSymbol" type="esml:IdentScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="DerivativesType">
+    <xs:sequence>
+      <xs:element name="partial" type="esml:PartialType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PartialType">
+    <xs:attribute name="output" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="wrt" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="expr" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="symbol" type="esml:IdentScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ModelsType">
+    <xs:sequence>
+      <xs:element name="model" type="esml:ModelType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ModelType">
+    <xs:sequence>
+      <xs:element name="description" type="esml:DescriptionType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="sets" type="esml:SetsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="parameters" type="esml:ParametersType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="ports" type="esml:PortsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="variables" type="esml:VariablesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="clocks" type="esml:ClocksType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="instances" type="esml:InstancesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="connections" type="esml:ConnectionsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="equations" type="esml:EquationsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="constraints" type="esml:ConstraintsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="disjunctions" type="esml:DisjunctionsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="logics" type="esml:LogicsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="complementarities" type="esml:ComplementaritiesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="piecewiseLinears" type="esml:PiecewiseLinearsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="sosSets" type="esml:SosSetsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="objectives" type="esml:ObjectivesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="events" type="esml:EventsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="initials" type="esml:InitialsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="initialEquations" type="esml:InitialEquationsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="symbol" type="esml:SymbolType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="extends" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="discipline" type="esml:DisciplineEnum" use="optional"/>
+    <xs:attribute name="materialSlot" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="reactionsSlot" type="esml:IdentScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ParametersType">
+    <xs:sequence>
+      <xs:element name="parameter" type="esml:ParameterType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ParameterType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="type" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="elementOf" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="over" type="esml:IdentListScalar" use="optional"/>
+    <xs:attribute name="default" type="esml:ValueScalar" use="optional"/>
+    <xs:attribute name="tableCol" type="esml:TableColRefScalar" use="optional"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+    <xs:attribute name="structural" type="esml:BoolScalar" use="optional" default="false"/>
+    <xs:attribute name="lower" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="upper" type="esml:FloatScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="PortsType">
+    <xs:sequence>
+      <xs:element name="port" type="esml:PortType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PortType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="portType" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="direction" type="esml:FlowDirectionEnum" use="optional" default="bidirectional"/>
+    <xs:attribute name="over" type="esml:IdentListScalar" use="optional"/>
+    <xs:attribute name="optional" type="esml:BoolScalar" use="optional" default="false"/>
+  </xs:complexType>
+  <xs:complexType name="VariablesType">
+    <xs:sequence>
+      <xs:element name="variable" type="esml:VariableType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="VariableType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="type" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="role" type="esml:VarRoleEnum" use="optional" default="algebraic"/>
+    <xs:attribute name="integrality" type="esml:IntegralityEnum" use="optional"/>
+    <xs:attribute name="decision" type="esml:BoolScalar" use="optional" default="false"/>
+    <xs:attribute name="stage" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="over" type="esml:IdentListScalar" use="optional"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+    <xs:attribute name="lower" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="upper" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="initial" type="esml:ValueScalar" use="optional"/>
+    <xs:attribute name="nominal" type="esml:FloatScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ClocksType">
+    <xs:sequence>
+      <xs:element name="clock" type="esml:ClockType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ClockType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="kind" use="optional" default="periodic">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="periodic"/>
+          <xs:enumeration value="subSampled"/>
+          <xs:enumeration value="superSampled"/>
+          <xs:enumeration value="event"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="period" type="esml:DurationScalar" use="optional"/>
+    <xs:attribute name="offset" type="esml:DurationScalar" use="optional" default="0s"/>
+    <xs:attribute name="base" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="factor" type="esml:PosIntScalar" use="optional"/>
+    <xs:attribute name="shift" type="esml:IntScalar" use="optional" default="0"/>
+    <xs:attribute name="condition" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="minInterval" type="esml:DurationScalar" use="optional" default="0s"/>
+  </xs:complexType>
+  <xs:complexType name="InstancesType">
+    <xs:sequence>
+      <xs:element name="instance" type="esml:InstanceType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="InstanceType">
+    <xs:sequence>
+      <xs:element name="override" type="esml:OverrideType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="initial" type="esml:InitialType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="model" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="fmu" type="esml:FmuRefScalar" use="optional"/>
+    <xs:attribute name="over" type="esml:IdentListScalar" use="optional"/>
+    <xs:attribute name="material" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="reactions" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="whenActive" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="fmuMode" type="esml:FmuModeEnum" use="optional"/>
+    <xs:attribute name="fmuStep" type="esml:DurationScalar" use="optional"/>
+    <xs:attribute name="sha256" type="esml:Sha256HexScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="OverridesType">
+    <xs:sequence>
+      <xs:element name="override" type="esml:OverrideType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="OverrideType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="value" type="esml:ValueScalar" use="optional"/>
+    <xs:attribute name="tableCol" type="esml:TableColRefScalar" use="optional"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="InitialsType">
+    <xs:sequence>
+      <xs:element name="initial" type="esml:InitialType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="InitialType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="value" type="esml:ValueScalar" use="required"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="InitialEquationsType">
+    <xs:sequence>
+      <xs:element name="equation" type="esml:EquationType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ConnectionsType">
+    <xs:sequence>
+      <xs:element name="connection" type="esml:ConnectionType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ConnectionType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="from" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="to" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="over" type="esml:IndexBindingScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="EquationsType">
+    <xs:sequence>
+      <xs:element name="equation" type="esml:EquationType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="EquationType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="esml:IdentScalar" use="optional"/>
+        <xs:attribute name="over" type="esml:IndexBindingScalar" use="optional"/>
+        <xs:attribute name="at" type="esml:PathScalar" use="optional"/>
+        <xs:attribute name="stage" type="esml:IdentScalar" use="optional"/>
+        <xs:attribute name="dual" type="esml:IdentScalar" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="ConstraintsType">
+    <xs:sequence>
+      <xs:element name="constraint" type="esml:ConstraintType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ConstraintType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+        <xs:attribute name="over" type="esml:IndexBindingScalar" use="optional"/>
+        <xs:attribute name="at" type="esml:PathScalar" use="optional"/>
+        <xs:attribute name="stage" type="esml:IdentScalar" use="optional"/>
+        <xs:attribute name="dual" type="esml:IdentScalar" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="DisjunctionsType">
+    <xs:sequence>
+      <xs:element name="disjunction" type="esml:DisjunctionType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DisjunctionType">
+    <xs:sequence>
+      <xs:element name="disjunct" type="esml:DisjunctType" minOccurs="2" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="over" type="esml:IndexBindingScalar" use="optional"/>
+    <xs:attribute name="exactly" type="esml:PosIntScalar" use="optional" default="1"/>
+    <xs:attribute name="stage" type="esml:IdentScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="DisjunctType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="equation" type="esml:EquationType"/>
+      <xs:element name="constraint" type="esml:ConstraintType"/>
+    </xs:choice>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="LogicsType">
+    <xs:sequence>
+      <xs:element name="logic" type="esml:LogicType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="LogicType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="esml:IdentScalar" use="optional"/>
+        <xs:attribute name="over" type="esml:IndexBindingScalar" use="optional"/>
+        <xs:attribute name="stage" type="esml:IdentScalar" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="ComplementaritiesType">
+    <xs:sequence>
+      <xs:element name="complementarity" type="esml:ComplementarityType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ComplementarityType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+        <xs:attribute name="over" type="esml:IndexBindingScalar" use="optional"/>
+        <xs:attribute name="stage" type="esml:IdentScalar" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="ObjectivesType">
+    <xs:sequence>
+      <xs:element name="objective" type="esml:ObjectiveType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ObjectiveType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+        <xs:attribute name="sense" type="esml:ObjSenseEnum" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="EventsType">
+    <xs:sequence>
+      <xs:element name="when" type="esml:WhenType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="WhenType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="reinit" type="esml:ReinitType"/>
+      <xs:element name="assign" type="esml:AssignType"/>
+      <xs:element name="elseWhen" type="esml:ElseWhenType"/>
+    </xs:choice>
+    <xs:attribute name="condition" type="esml:ExprScalar" use="required"/>
+    <xs:attribute name="over" type="esml:IndexBindingScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ElseWhenType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="reinit" type="esml:ReinitType"/>
+      <xs:element name="assign" type="esml:AssignType"/>
+    </xs:choice>
+    <xs:attribute name="condition" type="esml:ExprScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="ReinitType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="expr" type="esml:ExprScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="AssignType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="expr" type="esml:ExprScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="SystemsType">
+    <xs:sequence>
+      <xs:element name="system" type="esml:SystemType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SystemType">
+    <xs:sequence>
+      <xs:element name="description" type="esml:DescriptionType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="sets" type="esml:SetsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="parameters" type="esml:ParametersType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="ports" type="esml:PortsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="variables" type="esml:VariablesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="clocks" type="esml:ClocksType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="instances" type="esml:InstancesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="connections" type="esml:ConnectionsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="equations" type="esml:EquationsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="constraints" type="esml:ConstraintsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="disjunctions" type="esml:DisjunctionsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="logics" type="esml:LogicsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="complementarities" type="esml:ComplementaritiesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="piecewiseLinears" type="esml:PiecewiseLinearsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="sosSets" type="esml:SosSetsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="objectives" type="esml:ObjectivesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="events" type="esml:EventsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="initials" type="esml:InitialsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="initialEquations" type="esml:InitialEquationsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="canvas" type="esml:CanvasType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="discipline" type="esml:DisciplineEnum" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="UncertaintyType">
+    <xs:sequence>
+      <xs:element name="random" type="esml:RandomType" minOccurs="1" maxOccurs="unbounded"/>
+      <xs:element name="tree" type="esml:TreeType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="scenarios" type="esml:ScenariosType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="robustSet" type="esml:RobustSetType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="RandomType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="stage" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="tableCol" type="esml:TableColRefScalar" use="optional"/>
+    <xs:attribute name="distribution" type="esml:RandomDistributionEnum" use="optional"/>
+    <xs:attribute name="mean" type="esml:ValueScalar" use="optional"/>
+    <xs:attribute name="std" type="esml:ValueScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="TreeType">
+    <xs:attribute name="stages" type="esml:IdentListScalar" use="required"/>
+    <xs:attribute name="sourceTable" type="esml:TableNameScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ScenariosType">
+    <xs:sequence>
+      <xs:element name="scenario" type="esml:ScenarioType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="sourceTable" type="esml:TableNameScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ScenarioType">
+    <xs:sequence>
+      <xs:element name="override" type="esml:OverrideType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="probability" type="esml:FloatScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="RobustSetType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="kind" type="esml:RobustSetKindEnum" use="required"/>
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="formulation" type="esml:RobustFormulationEnum" use="optional" default="additive"/>
+    <xs:attribute name="deviation" type="esml:ValueScalar" use="required"/>
+    <xs:attribute name="budget" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="budgetOver" type="esml:IdentListScalar" use="optional"/>
+    <xs:attribute name="radius" type="esml:ExprScalar" use="optional"/>
+    <xs:attribute name="stage" type="esml:IdentScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="TasksType">
+    <xs:sequence>
+      <xs:element name="task" type="esml:TaskType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TaskType">
+    <xs:sequence>
+      <xs:element name="description" type="esml:DescriptionType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="tspan" type="esml:TspanType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="schedule" type="esml:ScheduleType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="overrides" type="esml:OverridesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="fixed" type="esml:FixedType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="free" type="esml:FreeType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="selectObjective" type="esml:SelectObjectiveType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="multiObjective" type="esml:MultiObjectiveType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="uncertainty" type="esml:UncertaintyType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="risk" type="esml:RiskType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="chance" type="esml:ChanceType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="bilevel" type="esml:BilevelType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="rollingHorizon" type="esml:RollingHorizonType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="discretizations" type="esml:DiscretizationsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="partitions" type="esml:PartitionsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="dataBindings" type="esml:DataBindingsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="perturbation" type="esml:PerturbationType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="solver" type="esml:SolverType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="solverParams" type="esml:SolverParamsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="mipStart" type="esml:MipStartType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="observables" type="esml:ObservablesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="checks" type="esml:ChecksType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="kind" type="esml:TaskKindEnum" use="required"/>
+    <xs:attribute name="system" type="esml:IdentScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="TspanType">
+    <xs:attribute name="start" type="esml:DurationScalar" use="optional" default="0s"/>
+    <xs:attribute name="end" type="esml:DurationScalar" use="required"/>
+    <xs:attribute name="sampleStep" type="esml:DurationScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="FixedType">
+    <xs:sequence>
+      <xs:element name="pin" type="esml:PinType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PinType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="value" type="esml:ValueScalar" use="optional"/>
+    <xs:attribute name="tableCol" type="esml:TableColRefScalar" use="optional"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="FreeType">
+    <xs:sequence>
+      <xs:element name="release" type="esml:ReleaseType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ReleaseType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+    <xs:attribute name="lower" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="upper" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="initial" type="esml:FloatScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="SelectObjectiveType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="RiskType">
+    <xs:attribute name="measure" type="esml:RiskMeasureEnum" use="required"/>
+    <xs:attribute name="alpha" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="weight" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="ambiguity" type="esml:AmbiguityKindEnum" use="optional" default="none"/>
+    <xs:attribute name="order" type="esml:WassersteinOrderEnum" use="optional" default="1"/>
+    <xs:attribute name="groundNorm" type="esml:WassersteinNormEnum" use="optional" default="l1"/>
+    <xs:attribute name="radius" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="coordScale" type="esml:ValueScalar" use="optional"/>
+    <xs:attribute name="supportLower" type="esml:ValueScalar" use="optional"/>
+    <xs:attribute name="supportUpper" type="esml:ValueScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ChanceType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="prob" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="bigM" type="esml:FloatScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="BilevelType">
+    <xs:sequence>
+      <xs:element name="leader" type="esml:LeaderType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="follower" type="esml:FollowerType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="coupling" type="esml:CouplingType" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="optimism" type="esml:OptimismEnum" use="optional" default="optimistic"/>
+  </xs:complexType>
+  <xs:complexType name="LeaderType">
+    <xs:attribute name="system" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="objectivePath" type="esml:PathScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="FollowerType">
+    <xs:attribute name="system" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="objectivePath" type="esml:PathScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="CouplingType">
+    <xs:sequence>
+      <xs:element name="map" type="esml:MapType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MapType">
+    <xs:attribute name="from" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="to" type="esml:PathScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="RollingHorizonType">
+    <xs:attribute name="set" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="window" type="esml:PosIntScalar" use="required"/>
+    <xs:attribute name="stride" type="esml:PosIntScalar" use="required"/>
+    <xs:attribute name="carry" type="esml:PathListScalar" use="required"/>
+    <xs:attribute name="terminalCostPath" type="esml:PathScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="DiscretizationsType">
+    <xs:sequence>
+      <xs:element name="discretize" type="esml:DiscretizeType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DiscretizeType">
+    <xs:attribute name="set" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="method" type="esml:DiscretizeMethodEnum" use="required"/>
+    <xs:attribute name="intervals" type="esml:PosIntScalar" use="required"/>
+    <xs:attribute name="order" type="esml:PosIntScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="PartitionsType">
+    <xs:sequence>
+      <xs:element name="partition" type="esml:PartitionType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="strategy" type="esml:PartitionStrategyEnum" use="optional" default="partitioned"/>
+    <xs:attribute name="coord" type="esml:CoSimCoordEnum" use="optional" default="jacobi"/>
+    <xs:attribute name="commStep" type="esml:DurationScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="PartitionType">
+    <xs:attribute name="id" type="esml:PosIntScalar" use="required"/>
+    <xs:attribute name="instances" type="esml:PathListScalar" use="required"/>
+    <xs:attribute name="commStep" type="esml:DurationScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ScheduleType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="continueFor" type="esml:ContinueForType"/>
+      <xs:element name="continueUntil" type="esml:ContinueUntilType"/>
+      <xs:element name="reset" type="esml:ResetType"/>
+      <xs:element name="stop" type="esml:StopType"/>
+    </xs:choice>
+  </xs:complexType>
+  <xs:complexType name="ContinueForType">
+    <xs:attribute name="duration" type="esml:DurationScalar" use="required"/>
+    <xs:attribute name="solver" type="esml:SolverNameEnum" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ContinueUntilType">
+    <xs:attribute name="condition" type="esml:ExprScalar" use="required"/>
+    <xs:attribute name="maxDuration" type="esml:DurationScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="ResetType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="expr" type="esml:ExprScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="StopType"/>
+  <xs:complexType name="DataBindingsType">
+    <xs:sequence>
+      <xs:element name="bind" type="esml:BindType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BindType">
+    <xs:attribute name="sourceTable" type="esml:TableNameScalar" use="required"/>
+    <xs:attribute name="column" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="PerturbationType">
+    <xs:attribute name="paths" type="esml:PathListScalar" use="required"/>
+    <xs:attribute name="delta" type="esml:FloatScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="SolverType">
+    <xs:attribute name="name" type="esml:SolverNameEnum" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="SolverParamsType">
+    <xs:sequence>
+      <xs:element name="param" type="esml:ParamType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ParamType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="value" type="esml:ValueScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="ObservablesType">
+    <xs:sequence>
+      <xs:element name="observable" type="esml:ObservableType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ObservableType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="at" type="esml:PathScalar" use="optional"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ChecksType">
+    <xs:sequence>
+      <xs:element name="check" type="esml:CheckType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CheckType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="atTime" type="esml:DurationScalar" use="optional"/>
+    <xs:attribute name="expected" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="absTol" type="esml:FloatScalar" use="optional" default="1e-6"/>
+    <xs:attribute name="relTol" type="esml:FloatScalar" use="optional" default="1e-6"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ProjectType">
+    <xs:sequence>
+      <xs:element name="metadata" type="esml:MetadataType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="imports" type="esml:ImportsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="extensions" type="esml:ExtensionsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="units" type="esml:UnitsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="types" type="esml:TypesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="tables" type="esml:TablesType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="sets" type="esml:SetsType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="systemRefs" type="esml:SystemRefsType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="tasks" type="esml:TasksType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="scenarioChain" type="esml:ScenarioChainType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="schema" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="esml/v3"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="version" type="esml:SemVerScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="SystemRefsType">
+    <xs:sequence>
+      <xs:element name="systemRef" type="esml:SystemRefType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SystemRefType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="href" type="esml:RelativeHrefScalar" use="required"/>
+    <xs:attribute name="select" type="esml:IdentScalar" use="optional"/>
+    <xs:attribute name="sha256" type="esml:Sha256HexScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="ScenarioChainType">
+    <xs:sequence>
+      <xs:element name="chainStep" type="esml:ChainStepType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ChainStepType">
+    <xs:sequence>
+      <xs:element name="override" type="esml:OverrideType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="tasks" type="esml:IdentListScalar" use="required"/>
+    <xs:attribute name="carry" type="esml:BoolScalar" use="optional" default="false"/>
+  </xs:complexType>
+  <xs:complexType name="SymbolType">
+    <xs:sequence>
+      <xs:element name="portAnchor" type="esml:PortAnchorType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="equipmentClass" type="esml:EquipmentClassEnum" use="required"/>
+    <xs:attribute name="variant" type="esml:ValveVariantEnum" use="optional"/>
+    <xs:attribute name="actuator" type="esml:ActuatorKindEnum" use="optional"/>
+    <xs:attribute name="viewMode" type="esml:ViewModeEnum" use="optional" default="iso2d"/>
+    <xs:attribute name="w" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="h" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="iconHref" type="esml:RelativeHrefScalar" use="optional"/>
+    <xs:attribute name="sha256" type="esml:Sha256HexScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="PortAnchorType">
+    <xs:attribute name="port" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="side" type="esml:PortSideEnum" use="required"/>
+    <xs:attribute name="offset" type="esml:FloatScalar" use="optional" default="0.5"/>
+    <xs:attribute name="nozzle" type="esml:NozzleStyleEnum" use="optional" default="flange"/>
+  </xs:complexType>
+  <xs:complexType name="CanvasType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="node" type="esml:NodeType"/>
+      <xs:element name="edge" type="esml:EdgeType"/>
+      <xs:element name="overlay" type="esml:OverlayType"/>
+      <xs:element name="group" type="esml:GroupType"/>
+    </xs:choice>
+    <xs:attribute name="grid" type="esml:PosIntScalar" use="optional" default="10"/>
+    <xs:attribute name="w" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="h" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="theme" use="optional" default="isa101Silent">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="isa101Silent"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:complexType name="NodeType">
+    <xs:attribute name="instance" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="x" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="y" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="rot" type="esml:FloatScalar" use="optional" default="0"/>
+    <xs:attribute name="mirrorX" type="esml:BoolScalar" use="optional" default="false"/>
+    <xs:attribute name="mirrorY" type="esml:BoolScalar" use="optional" default="false"/>
+    <xs:attribute name="zIndex" type="esml:IntScalar" use="optional" default="0"/>
+  </xs:complexType>
+  <xs:complexType name="EdgeType">
+    <xs:attribute name="connection" type="esml:ConnectionRefScalar" use="required"/>
+    <xs:attribute name="waypoints" type="esml:WaypointsScalar" use="optional"/>
+    <xs:attribute name="medium" type="esml:CanvasMediumEnum" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="OverlayType">
+    <xs:attribute name="target" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="kind" type="esml:OverlayKindEnum" use="required"/>
+    <xs:attribute name="x" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="y" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="format" type="esml:TextScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="GroupType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="label" type="esml:TextScalar" use="required"/>
+    <xs:attribute name="x" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="y" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="w" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="h" type="esml:FloatScalar" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="PiecewiseLinearsType">
+    <xs:sequence>
+      <xs:element name="piecewiseLinear" type="esml:PiecewiseLinearType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PiecewiseLinearType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="over" type="esml:IndexBindingScalar" use="optional"/>
+    <xs:attribute name="input" type="esml:ExprScalar" use="required"/>
+    <xs:attribute name="output" type="esml:ExprScalar" use="required"/>
+    <xs:attribute name="breakpoints" type="esml:FloatListScalar" use="required"/>
+    <xs:attribute name="values" type="esml:FloatListScalar" use="required"/>
+    <xs:attribute name="convexAutoLp" type="esml:BoolScalar" use="optional" default="true"/>
+  </xs:complexType>
+  <xs:complexType name="SosSetsType">
+    <xs:sequence>
+      <xs:element name="sos" type="esml:SosType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SosType">
+    <xs:attribute name="name" type="esml:IdentScalar" use="required"/>
+    <xs:attribute name="over" type="esml:IndexBindingScalar" use="optional"/>
+    <xs:attribute name="type" type="esml:SosTypeEnum" use="required"/>
+    <xs:attribute name="vars" type="esml:PathListScalar" use="required"/>
+    <xs:attribute name="weights" type="esml:FloatListScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="MultiObjectiveType">
+    <xs:sequence>
+      <xs:element name="objTerm" type="esml:ObjTermType" minOccurs="2" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="method" type="esml:MultiObjMethodEnum" use="required"/>
+    <xs:attribute name="paretoPoints" type="esml:PosIntScalar" use="optional" default="5"/>
+    <xs:attribute name="relTol" type="esml:FloatScalar" use="optional" default="1e-6"/>
+  </xs:complexType>
+  <xs:complexType name="ObjTermType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="priority" type="esml:PosIntScalar" use="optional"/>
+    <xs:attribute name="weight" type="esml:FloatScalar" use="optional"/>
+    <xs:attribute name="epsilon" type="esml:FloatScalar" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="MipStartType">
+    <xs:sequence>
+      <xs:element name="startValue" type="esml:StartValueType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="StartValueType">
+    <xs:attribute name="path" type="esml:PathScalar" use="required"/>
+    <xs:attribute name="value" type="esml:FloatScalar" use="required"/>
+    <xs:attribute name="unit" type="esml:UnitExprScalar" use="optional"/>
+  </xs:complexType>
+</xs:schema>

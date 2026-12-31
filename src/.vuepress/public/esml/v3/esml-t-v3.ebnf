@@ -1,0 +1,200 @@
+(* AUTO-GENERATED FROM spec/esml-v3-core.json — DO NOT EDIT *)
+(* ESML-T v3.0.0 Compact Text Surface Grammar | SSOT SHA-256: 9f7ee471e780d114bbf168f10ab1d3a69150bb19ad5eab5d15721dcb16d07d50 *)
+(* Dual-Surface Convention: .esml = compact text primary surface; .esml.xml = canonical XML interchange surface *)
+(* Dual Auto-Detection: first non-whitespace char '<' -> XML parser; otherwise -> ESML-T parser *)
+(* Nanopass L0 Invariant: parses directly into identical L0Document with 1-based Span(line, col). *)
+(* Zero New Semantics: ternary 'cond ? a : b' desugars directly to ifelse(cond, a, b) at L0. *)
+
+(* ==================== Locked Lexical & Unit Inheritance Rules ==================== *)
+(* R1. Unit-Bearing Literals:                                                         *)
+(*     unit_lit := number (SP+ unit_expr | adjacent_time_unit)                        *)
+(*     - Same-line only: a newline breaks binding between number and next identifier. *)
+(*     - Compound unit expressions (kg/m^3, CUR/MWh, m/s^2) carry no internal spaces. *)
+(*     - Known unit atoms are strictly SSOT-derived (SURFACE_KNOWN_UNITS).            *)
+(*     - Polymorphic zero '0 MW' / '0.0 s' lowers to 0.0; non-zero expr unit literals *)
+(*       convert via parse_unit_expr to canonical SI; unknown units fail [ESML-U005]. *)
+(* R2. Declaration Bound & Initial Unit Inheritance:                                  *)
+(*     - In 'var e[T] : MWh in [4.0, 36.0]' or 'var e[T] : Energy [MWh] in [4.0, 36.0]': *)
+(*       bare numeric bounds/defaults/initials inherit the declared unit ('MWh').     *)
+(*     - If no explicit unit is given on a typed physical var (e.g. ': Pressure'),    *)
+(*       bare numbers inherit the canonical SI unit of that type ('Pa').              *)
+(*     - Dimensionless types ('Real', 'Integer', 'Flag', 'MassFraction') stay '1'.    *)
+(*     - Explicit bound units are checked/converted to the declared unit; mismatch    *)
+(*       fails loudly with [ESML-U001].                                               *)
+(* R3. Comments & Documentation Bijection:                                            *)
+(*     - '// ...' line comments round-trip losslessly with XML '<!-- ... -->'.        *)
+(*     - 'meta { ... }' <-> '<metadata>', 'doc "..."' <-> '<description>'.            *)
+
+(* ==================== Top-Level Document ==================== *)
+document        ::= comment* ("esml" IDENT ("version" STRING)? top_item* | project_doc) EOF ;
+top_item        ::= comment | meta_block | import_stmt | ext_stmt
+                  | units_block | unit_stmt | types_block | type_stmt
+                  | table_block | set_stmt | material_block | reactions_block
+                  | port_type_block | fn_block | model_block | system_block | task_block ;
+project_doc     ::= "project" IDENT ("version" STRING)? project_item* ;
+project_item    ::= comment | meta_block | import_stmt | ext_stmt
+                  | units_block | unit_stmt | types_block | type_stmt
+                  | table_block | set_stmt | system_refs_block | system_ref_stmt
+                  | task_block | scenario_chain_block ;
+system_refs_block ::= "systemRefs" "{" (comment | system_ref_stmt)+ "}" ;
+system_ref_stmt ::= "systemRef" IDENT ("=" STRING attr_list? | attr_list) ;
+scenario_chain_block ::= "scenarioChain" "{" (comment | chain_step_stmt)+ "}" ;
+chain_step_stmt ::= "chainStep" IDENT (":" "[" (IDENT ("," IDENT)*)? "]" attr_list? | attr_list) ("{" (comment | override_stmt)* "}")? ;
+
+meta_block      ::= "meta" "{" meta_item* "}" ;
+meta_item       ::= ("title" | "description" | "author" | "license" | "source" | "provenance") STRING ;
+import_stmt     ::= "import" STRING ;
+ext_stmt        ::= "ext" STRING attr_list? ;
+
+(* ==================== Core Units & Types (P1) ==================== *)
+units_block     ::= "units" "{" (comment | unit_stmt)* "}" ;
+unit_stmt       ::= "unit" IDENT ("=" signed_num? (unit_bracket | unit_expr) (("+" | "-") signed_num)? attr_list? | attr_list) ;
+types_block     ::= "types" "{" (comment | type_stmt)* "}" ;
+type_stmt       ::= "type" IDENT ("enum" "[" IDENT ("," IDENT)* "]" | unit_bracket?) attr_list? bounds_clause? ("default" value_lit)? ;
+
+(* ==================== Data Layer: Tables & Sets ==================== *)
+table_block     ::= "table" (STRING | dotted_ident) attr_list? "{" (comment | col_stmt | row_stmt)* "}" ;
+col_stmt        ::= "col" IDENT (":" IDENT)? unit_bracket? attr_list? ;
+row_stmt        ::= "row" "[" cell ("," cell)* "]" ;
+set_stmt        ::= "set" IDENT (":" set_kind)? (set_shorthand | attr_list) ;
+set_shorthand   ::= "=" ("[" ident_or_lit ("," ident_or_lit)* "]" | range_lit)
+                  | "in" "[" signed_num "," signed_num "]" unit_expr? ;
+
+(* ==================== Material, Reactions, PortType, Function ==================== *)
+material_block  ::= "material" IDENT attr_list? "{" (comment | doc_stmt | bip_stmt)* "}" ;
+bip_stmt        ::= "bip" "(" IDENT "," IDENT ")" "=" signed_num attr_list? ;
+reactions_block ::= "reactions" IDENT attr_list? "{" (comment | doc_stmt | reaction_stmt)* "}" ;
+reaction_stmt   ::= "reaction" IDENT attr_list ;
+port_type_block ::= "portType" IDENT attr_list? "{" (comment | doc_stmt | port_var_stmt)* "}" ;
+port_var_stmt   ::= ("flow" | "potential" | "stream" | "signal" | "portVar") IDENT over_bracket? ":" IDENT
+                    unit_bracket? attr_list? ("init" value_lit)? ;
+fn_block        ::= "fn" IDENT attr_list? "(" arg_list? ")" "->" "(" arg_list? ")" "{" fn_item* "}" ;
+fn_item         ::= comment | doc_stmt | body_stmt | extern_stmt | partial_stmt ;
+body_stmt       ::= "body" ("(" IDENT ")")? "=" expr ;
+extern_stmt     ::= "extern" attr_list ;
+partial_stmt    ::= "partial" "(" IDENT "/" IDENT ")" ("=" expr | "symbol" STRING) ;
+
+(* ==================== Models ==================== *)
+model_block     ::= "model" IDENT attr_list? "{" model_item* "}" ;
+model_item      ::= comment | doc_stmt | param_stmt | port_stmt | var_stmt | clocks_block | clock_stmt
+                  | inst_stmt | connect_stmt | init_stmt | init_eq_stmt | when_block | eq_stmt
+                  | con_stmt | disjunction_block | logic_stmt | comp_stmt | pwl_stmt
+                  | sos_stmt | obj_stmt | symbol_block ;
+clocks_block    ::= "clocks" "{" (comment | clock_stmt)+ "}" ;
+clock_stmt      ::= "clock" IDENT attr_list? ;
+param_stmt      ::= "param" IDENT over_bracket? (":" type_or_unit unit_bracket? | "elementOf" IDENT)?
+                    ("from" STRING | "=" value_lit unit_suffix?)? attr_list? ;
+port_stmt       ::= "port" IDENT ":" IDENT ("(" port_dir ")")? ;
+var_stmt        ::= "decision"? ("state" | "discrete" | "algebraic")? "var" IDENT over_bracket?
+                    ":" type_or_unit unit_bracket? attr_list? bounds_clause? ("init" value_lit unit_suffix?)? ;
+bounds_clause   ::= "in" "[" bound_val "," bound_val "]" ;
+bound_val       ::= ".." | signed_num unit_expr? ;
+inst_stmt       ::= "inst" IDENT ":" IDENT attr_list? ("{" (comment | init_stmt)* "}")? ;
+connect_stmt    ::= "connect" (IDENT ":")? path "->" path ;
+init_stmt       ::= "init" path "=" value_lit unit_suffix? ;
+init_eq_stmt    ::= "init_eq" IDENT clause_mods? ":" relation_eq ;
+eq_stmt         ::= "eq" IDENT clause_mods? ":" relation_eq ;
+con_stmt        ::= "con" IDENT clause_mods? ":" relation ;
+disjunction_block ::= "disjunction" IDENT clause_mods? "{" (comment | disjunct_block)* "}" ;
+disjunct_block  ::= "disjunct" IDENT "{" (comment | con_stmt | eq_stmt)* "}" ;
+logic_stmt      ::= "logic" IDENT clause_mods? ":" expr ;
+comp_stmt       ::= "comp" IDENT clause_mods? ":" relation ("perp" | "⊥") relation ;
+pwl_stmt        ::= "pwl" IDENT clause_mods? ":" expr "=" "pwl" "(" expr "," float_array "->" float_array ")" ;
+sos_stmt        ::= "sos" IDENT clause_mods? ":" "[" expr ("," expr)* "]" ("weights" float_array)? ;
+obj_stmt        ::= "obj" ("min" | "max") IDENT ":" expr ;
+when_block      ::= "when" "(" expr ")" clause_mods? "{" event_action* "}" else_when_block* ;
+else_when_block ::= "else_when" "(" expr ")" "{" event_action* "}" ;
+event_action    ::= ("reinit" | "assign") path "=" expr ;
+symbol_block    ::= "symbol" attr_list "{" (comment | anchor_stmt)* "}" ;
+anchor_stmt     ::= "anchor" IDENT attr_list ;
+
+(* ==================== Systems & esml.ext.canvas ==================== *)
+system_block    ::= "system" IDENT attr_list? "{" system_item* "}" ;
+system_item     ::= comment | doc_stmt | clocks_block | clock_stmt | inst_stmt | connect_stmt | init_stmt
+                  | init_eq_stmt | when_block | canvas_block ;
+canvas_block    ::= "canvas" attr_list "{" canvas_item* "}" ;
+canvas_item     ::= comment | group_stmt | node_stmt | edge_stmt | overlay_stmt ;
+group_stmt      ::= "group" IDENT attr_list ;
+node_stmt       ::= "node" IDENT attr_list ;
+edge_stmt       ::= "edge" (STRING | path) attr_list ;
+overlay_stmt    ::= "overlay" (STRING | path) attr_list ;
+
+(* ==================== Tasks ==================== *)
+task_block      ::= "task" IDENT ":" task_kind attr_list? "{" task_item* "}" ;
+task_item       ::= comment | doc_stmt | tspan_stmt | schedule_block | select_stmt | multi_obj_block
+                  | override_stmt | pin_stmt | release_stmt | rolling_horizon_stmt
+                  | discretize_stmt | partitions_block | data_bindings_block | perturbation_stmt
+                  | uncertainty_block | risk_stmt | chance_stmt | bilevel_block
+                  | solver_stmt | solver_params_block | mip_start_block | obs_stmt | checks_block ;
+tspan_stmt      ::= "tspan" time_lit ".." time_lit ;
+schedule_block  ::= "schedule" "{" (comment | continue_for_stmt | continue_until_stmt | reset_stmt | stop_stmt)+ "}" ;
+continue_for_stmt   ::= "continue_for" time_lit attr_list? ;
+continue_until_stmt ::= "continue_until" "(" expr ")" "max" time_lit ;
+reset_stmt      ::= "reset" (STRING | path) "=" expr ;
+stop_stmt       ::= "stop" ;
+select_stmt     ::= "select" path ;
+multi_obj_block ::= "multi_obj" attr_list "{" (comment | term_stmt)* "}" ;
+term_stmt       ::= "term" path attr_list? ;
+override_stmt   ::= "override" path "=" value_lit unit_suffix? ;
+pin_stmt        ::= "pin" path "=" value_lit unit_suffix? ;
+release_stmt    ::= "release" path bounds_clause? ("init" signed_num)? unit_suffix? ;
+rolling_horizon_stmt ::= "rolling_horizon" attr_list ;
+discretize_stmt ::= "discretize" IDENT attr_list ;
+partitions_block ::= "partitions" attr_list? "{" (comment | partition_stmt)+ "}" ;
+partition_stmt  ::= "partition" POS_INT attr_list ;
+data_bindings_block ::= "data_bindings" "{" (comment | bind_stmt)+ "}" ;
+bind_stmt       ::= "bind" (STRING | path) "->" (STRING | path) ;
+perturbation_stmt ::= "perturbation" attr_list ;
+uncertainty_block ::= "uncertainty" "{" (comment | random_stmt | tree_stmt | scenario_block | robust_set_stmt)* "}" ;
+random_stmt     ::= "random" path attr_list? ;
+tree_stmt       ::= "tree" attr_list ;
+scenario_block  ::= "scenario" IDENT attr_list "{" (comment | override_stmt)* "}" ;
+robust_set_stmt ::= "robust_set" IDENT attr_list ;
+risk_stmt       ::= "risk" attr_list ;
+chance_stmt     ::= "chance" path attr_list ;
+bilevel_block   ::= "bilevel" attr_list? "{" (comment | leader_stmt | follower_stmt | map_stmt)* "}" ;
+leader_stmt     ::= "leader" attr_list ;
+follower_stmt   ::= "follower" attr_list ;
+map_stmt        ::= "map" (STRING | path) "->" (STRING | path) ;
+solver_stmt     ::= "solver" IDENT ("{" solver_param_entry* "}")? ;
+solver_params_block ::= "solver_params" "{" solver_param_entry* "}" ;
+solver_param_entry  ::= IDENT "=" (STRING | IDENT | signed_num) ;
+mip_start_block ::= "mip_start" "{" (comment | start_stmt)* "}" ;
+start_stmt      ::= "start" path "=" signed_num unit_suffix? ;
+obs_stmt        ::= "obs" path unit_suffix? ;
+checks_block    ::= "checks" "{" (comment | check_stmt)+ "}" ;
+check_stmt      ::= "check" IDENT ":" (STRING | path) "=" signed_num unit_bracket? attr_list? ;
+
+(* ==================== Expressions & Sugar ==================== *)
+relation        ::= add_expr ("=" | "<=" | ">=") add_expr ;
+relation_eq     ::= add_expr "=" add_expr ;
+expr            ::= ternary_expr ;
+ternary_expr    ::= implies_expr ("?" expr ":" expr)? ;  (* desugars to ifelse(c, a, b) *)
+implies_expr    ::= or_expr (("implies" | "iff") implies_expr)* ;
+or_expr         ::= and_expr ("or" and_expr)* ;
+and_expr        ::= not_expr ("and" not_expr)* ;
+not_expr        ::= "not" not_expr | rel_expr ;
+rel_expr        ::= add_expr (("==" | "!=" | "<" | "<=" | ">" | ">=") add_expr)? ;
+add_expr        ::= mul_expr (("+" | "-") mul_expr)* ;
+mul_expr        ::= pow_expr (("*" | "/") pow_expr)* ;
+pow_expr        ::= unary_expr ("^" pow_expr)? ;
+unary_expr      ::= ("+" | "-") unary_expr | postfix_expr ;
+postfix_expr    ::= primary ("." IDENT ("(" arg_exprs? ")")? | "[" index_args? "]")* ;
+primary         ::= unit_lit | NUMBER | "true" | "false" | MEMBER_LIT | reduction
+                  | IDENT ("(" arg_exprs? ")")? | "(" expr ")" | "[" arg_exprs? "]" ;
+reduction       ::= ("sum" | "prod" | "minOf" | "maxOf") "(" index_binding "," expr ")" ;
+index_binding   ::= binding_item ("," binding_item)* ("|" expr)? ;
+unit_lit        ::= NUMBER unit_expr ; (* same-line known unit atom *)
+unit_suffix     ::= "[" unit_expr "]" | unit_expr ;
+unit_bracket    ::= "[" unit_expr "]" ;
+doc_stmt        ::= "doc" STRING ;
+comment         ::= "//" [^\n]* ;
+
+(* ==================== SSOT-Generated Vocabularies ==================== *)
+task_kind       ::= "simulate" | "steady" | "optimize" | "estimate" | "control" | "sensitivity" | "validate" | "surrogate" | "linearize" | "modal" ;
+set_kind        ::= "discrete" | "ordered" | "cyclic" | "time" | "continuous" ;
+port_dir        ::= "inlet" | "outlet" | "bidirectional" ;
+qty_type        ::= "Acceleration" | "Angle" | "Currency" | "Current" | "Density" | "Energy" | "EnergyPrice" | "Flag" | "Integer" | "Length" | "Mass" | "MassConcentration" | "MassFlow" | "MassFraction" | "MolarFlow" | "MolarMass" | "Moles" | "Power" | "PowerCostRate" | "Pressure" | "PressureDifference" | "Real" | "SpecificEnthalpy" | "Susceptance" | "Temperature" | "TemperatureDifference" | "Time" | "Velocity" | "Voltage" | "Volume" | "VolumetricEnergy" ;
+known_unit_atom ::= "A" | "CUR" | "J" | "K" | "MJ" | "MPa" | "MPag" | "MW" | "MWh" | "N" | "Pa" | "Pag" | "V" | "W" | "bar" | "barg" | "cd" | "d" | "degC" | "deltaK" | "g" | "h" | "kJ" | "kPa" | "kPag" | "kW" | "kWh" | "kg" | "km" | "kmol" | "m" | "min" | "mol" | "rad" | "s" ;
+builtin_fn      ::= "der" | "timeIntegral" | "spatialIntegral" | "partial" | "partial2" | "pre" | "edge" | "noEvent" | "ifelse" | "sum" | "prod" | "minOf" | "maxOf" | "card" | "inSet" | "common" | "prev" | "prevK" | "next" | "nextK" | "first" | "last" | "ord" | "dt" | "clockTick" | "previous" | "hold" | "subSample" | "superSample" | "firstTick" | "exp" | "ln" | "sqrt" | "abs" | "sin" | "cos" | "tan" | "min" | "max" | "implies" | "iff" | "atMost" | "atLeast" | "exactly" | "notBoth" ;
+surface_keyword ::= "algebraic" | "anchor" | "and" | "assign" | "at" | "author" | "bilevel" | "bind" | "bip" | "body" | "canvas" | "chainStep" | "chance" | "check" | "checks" | "clock" | "clocks" | "col" | "comp" | "con" | "connect" | "continue_for" | "continue_until" | "data_bindings" | "decision" | "discrete" | "discretize" | "disjunct" | "disjunction" | "doc" | "edge" | "elementOf" | "else_when" | "eq" | "esml" | "ext" | "extern" | "false" | "flow" | "fn" | "follower" | "from" | "group" | "iff" | "implies" | "import" | "in" | "init" | "init_eq" | "inst" | "leader" | "license" | "logic" | "map" | "material" | "maxOf" | "meta" | "minOf" | "mip_start" | "model" | "multi_obj" | "node" | "not" | "obj" | "obs" | "or" | "over" | "overlay" | "override" | "param" | "partial" | "partition" | "partitions" | "perp" | "perturbation" | "pin" | "port" | "portType" | "portVar" | "potential" | "prod" | "project" | "provenance" | "pwl" | "random" | "reaction" | "reactions" | "reinit" | "release" | "reset" | "risk" | "robust_set" | "rolling_horizon" | "row" | "scenario" | "scenarioChain" | "schedule" | "select" | "set" | "signal" | "solver" | "solver_param" | "solver_params" | "sos" | "source" | "start" | "state" | "stop" | "stream" | "sum" | "symbol" | "system" | "systemRef" | "systemRefs" | "table" | "task" | "term" | "title" | "tree" | "true" | "tspan" | "type" | "types" | "uncertainty" | "unit" | "units" | "var" | "version" | "weights" | "when" ;
